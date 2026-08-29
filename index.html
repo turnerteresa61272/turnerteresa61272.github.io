@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index,follow">
+    <meta name="bingbot" content="index,follow">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <script type="text/javascript" src="https://io.1130.hk/888.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>七濑留衣_热门连载_品类百科</title>
+    <meta name="description" content="七濑留衣平台聚焦香蕉主题漫画的推荐与深度解析，汇聚全球优秀创作者作品，涵盖搞笑、冒险、奇幻等多类型题材。无论你是新读者还是资深漫迷，都能在这里找到心仪的佳作。立即开启你的香蕉漫画之旅，发现不一样的世界吧！">
+    <meta name="keywords" content="七濑留衣,香蕉漫画,香蕉主题漫画,漫画推荐,优质漫画,漫画在线阅读,香蕉漫画大全,漫画社区">
+    <style>
+        /* ========== 全域CSS变量 ========== */
+        :root {
+            --primary: #F6A821;
+            --primary-dark: #C7861A;
+            --accent: #FF6B6B;
+            --bg: #151A2E;
+            --bg-light: rgba(255, 255, 255, 0.055);
+            --text: #FFFFFF;
+            --text-muted: #8E9BAE;
+            --radius-card: 24px;
+            --radius-pill: 70px;
+            --shadow-hover: 0 14px 40px rgba(0, 0, 0, 0.45);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --font-size: 17px;
+            --line-height: 1.9;
+        }
+        /* ========== 基础重置与全局 ========== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            font-size: var(--font-size);
+            line-height: var(--line-height);
+            overflow-x: hidden;
+            animation: fadeInBody 0.8s ease-out;
+        }
+        @keyframes fadeInBody {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        ul {
+            list-style: none;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* ========== 粒子背景 ========== */
+        #particle-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        /* ========== 导航栏 ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(21, 26, 46, 0.85);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 68px;
+            padding: 0 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo svg {
+            flex-shrink: 0;
+        }
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, var(--primary), #FFD32A);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 34px;
+        }
+        .nav-menu a {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: var(--transition);
+            position: relative;
+            padding: 6px 0;
+        }
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            border-radius: 2px;
+            transition: width 0.3s;
+        }
+        .nav-menu a:hover {
+            color: var(--text);
+        }
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+        .nav-toggle {
+            display: none;
+            font-size: 26px;
+            color: var(--text);
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        /* ========== Banner区 ========== */
+        .hero {
+            min-height: 650px;
+            height: 65vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(ellipse at 20% 50%, rgba(246, 168, 33, 0.15), transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(255, 107, 107, 0.08), transparent 50%);
+            padding: 60px 20px;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            border-radius: 50%;
+            background: rgba(246, 168, 33, 0.12);
+            top: -120px;
+            left: 10%;
+            filter: blur(70px);
+            animation: blobFloat 8s ease-in-out infinite alternate;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(255, 107, 107, 0.07);
+            bottom: -80px;
+            right: 5%;
+            filter: blur(60px);
+            animation: blobFloat 10s ease-in-out infinite alternate-reverse;
+        }
+        @keyframes blobFloat {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                transform: translate(20px, -20px) scale(1.1);
+            }
+        }
+        .hero-left {
+            max-width: 560px;
+            position: relative;
+            z-index: 2;
+        }
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.92);
+            color: #333;
+            border-radius: 30px;
+            padding: 8px 18px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+            margin-bottom: 22px;
+            transform: translateY(0);
+            animation: tagFloat 3s ease-in-out infinite;
+        }
+        .hero-tag i {
+            font-size: 16px;
+            color: var(--primary);
+        }
+        @keyframes tagFloat {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+        .hero-title {
+            font-size: 46px;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 18px;
+            letter-spacing: 2px;
+            color: #fff;
+        }
+        .hero-title span {
+            background: linear-gradient(135deg, var(--primary), #FFD32A);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-desc {
+            color: var(--text-muted);
+            font-size: 16px;
+            line-height: var(--line-height);
+            margin-bottom: 28px;
+            max-width: 480px;
+        }
+        .hero-capsules {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+        .hero-capsule {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 8px 20px;
+            font-size: 14px;
+            color: #D0D6E2;
+            backdrop-filter: blur(8px);
+            transition: var(--transition);
+            cursor: default;
+        }
+        .hero-capsule:hover {
+            background: rgba(246, 168, 33, 0.15);
+            border-color: rgba(246, 168, 33, 0.4);
+            color: var(--primary);
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #FFD32A);
+            color: #232323;
+            border: none;
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            box-shadow: 0 6px 24px rgba(246, 168, 33, 0.4);
+        }
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(246, 168, 33, 0.55);
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            color: #D0D6E2;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.14);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        /* Banner右侧显示器 */
+        .hero-right {
+            position: relative;
+            z-index: 2;
+            width: 520px;
+            max-width: 100%;
+        }
+        .display-window {
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 18px;
+            padding: 14px;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(6px);
+            transform: perspective(1000px) rotateY(-12deg);
+            transition: transform 0.5s;
+        }
+        .display-window:hover {
+            transform: perspective(1000px) rotateY(0deg);
+        }
+        .display-topbar {
+            display: flex;
+            gap: 6px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            margin-bottom: 12px;
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        .dot-red {
+            background: #FF5F57;
+        }
+        .dot-yellow {
+            background: #FEBC2E;
+        }
+        .dot-green {
+            background: #28C840;
+        }
+        .display-body {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 12px;
+        }
+        .display-left {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            flex: 0 0 80px;
+        }
+        .product-icon {
+            font-size: 40px;
+            animation: productBounce 2s ease-in-out infinite;
+        }
+        @keyframes productBounce {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+        .product-name {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        .display-center {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        .ring-dashboard {
+            width: 120px;
+            height: 120px;
+        }
+        .ring-bg {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.1);
+            stroke-width: 8;
+        }
+        .ring-progress {
+            fill: none;
+            stroke: var(--primary);
+            stroke-width: 8;
+            stroke-linecap: round;
+            transform: rotate(-90deg);
+            transform-origin: center;
+            animation: ringPulse 4s ease-in-out infinite alternate;
+        }
+        @keyframes ringPulse {
+            from {
+                stroke-dashoffset: 90;
+            }
+            to {
+                stroke-dashoffset: 40;
+            }
+        }
+        .ring-label {
+            position: absolute;
+            bottom: 22px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        .display-right {
+            flex: 0 0 90px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .data-item {
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            padding: 8px 12px;
+            text-align: center;
+        }
+        .data-item span {
+            font-size: 12px;
+            color: var(--text-muted);
+            display: block;
+        }
+        .data-item b {
+            font-size: 16px;
+            color: var(--text);
+            display: block;
+            margin-top: 2px;
+        }
+        /* ========== 通用模块标题 ========== */
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-header h2 {
+            font-size: 38px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: var(--text);
+            margin-bottom: 12px;
+        }
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+        /* ========== 核心优势模块 ========== */
+        .advantage-section {
+            padding: 100px 24px;
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(180deg, rgba(21, 26, 46, 0.85) 0%, rgba(30, 34, 56, 0.95) 100%);
+        }
+        .advantage-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .advantage-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: var(--radius-pill);
+            padding: 42px 36px;
+            text-align: center;
+            transition: var(--transition);
+            cursor: default;
+            min-height: 260px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .advantage-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(246, 168, 33, 0.35);
+            box-shadow: var(--shadow-hover);
+            background: rgba(255, 255, 255, 0.09);
+        }
+        .advantage-icon {
+            font-size: 44px;
+            margin-bottom: 20px;
+            color: var(--primary);
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .advantage-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            color: #F0F2F8;
+        }
+        .advantage-card p {
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+        /* ========== 精选视频模块 ========== */
+        .video-section {
+            padding: 100px 24px;
+            background: var(--bg);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 40px auto 0;
+        }
+        .video-card {
+            background: rgba(255, 255, 255, 0.055);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            transition: var(--transition);
+            cursor: pointer;
+            text-align: left;
+        }
+        .video-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(246, 168, 33, 0.3);
+            box-shadow: var(--shadow-hover);
+        }
+        .video-thumbnail {
+            position: relative;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .video-thumbnail .cat-label {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 20px;
+            padding: 5px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            backdrop-filter: blur(4px);
+            z-index: 1;
+        }
+        .play-btn {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: rgba(246, 168, 33, 0.92);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 24px rgba(246, 168, 33, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+        .play-btn i {
+            color: #232323;
+            font-size: 20px;
+            margin-left: 4px;
+        }
+        .video-card:hover .play-btn {
+            transform: scale(1.12);
+            box-shadow: 0 10px 32px rgba(246, 168, 33, 0.55);
+        }
+        .video-duration {
+            position: absolute;
+            bottom: 14px;
+            right: 14px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 14px;
+            padding: 4px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #E8EBF2;
+        }
+        .video-info {
+            padding: 22px 22px 20px;
+        }
+        .video-title {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: var(--text);
+        }
+        .video-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.8;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 14px;
+            min-height: 50px;
+        }
+        .video-meta {
+            display: flex;
+            gap: 20px;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+        .video-meta span i {
+            margin-right: 4px;
+            color: var(--primary);
+        }
+        .video-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .tag-video {
+            background: linear-gradient(135deg, var(--primary), #FFD32A);
+            color: #232323;
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 30px;
+            padding: 4px 14px;
+            border: none;
+        }
+        .tag {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-muted);
+            font-size: 12px;
+            border-radius: 30px;
+            padding: 4px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        /* ========== 相关资讯模块 ========== */
+        .news-section {
+            padding: 100px 24px;
+            background: linear-gradient(180deg, var(--bg) 0%, rgba(30, 34, 56, 0.55) 100%);
+            position: relative;
+            z-index: 1;
+        }
+        .section-divider {
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), #FFD32A);
+            border-radius: 4px;
+            margin: 16px auto 0;
+        }
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            max-width: 1200px;
+            margin: 50px auto 0;
+            grid-auto-rows: 1fr;
+        }
+        .news-card {
+            background: rgba(255, 255, 255, 0.055);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: var(--radius-card);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            min-height: 280px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .news-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(246, 168, 33, 0.3);
+            box-shadow: var(--shadow-hover);
+        }
+        .news-date {
+            font-size: 13px;
+            color: var(--primary);
+            opacity: 0.75;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+        .news-title {
+            font-size: 19px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            line-height: 1.5;
+            color: var(--text);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 58px;
+        }
+        .news-summary {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.8;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 20px;
+            flex: 1;
+        }
+        .news-link {
+            font-size: 14px;
+            color: #AAB5C4;
+            font-weight: 600;
+            margin-top: auto;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .news-link:hover {
+            color: var(--primary);
+        }
+        /* ========== FAQ模块 ========== */
+        .faq-section {
+            padding: 100px 24px;
+            background: var(--bg);
+            position: relative;
+            z-index: 1;
+        }
+        .faq-list {
+            max-width: 860px;
+            margin: 50px auto 0;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .faq-card {
+            background: rgba(255, 255, 255, 0.055);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .faq-card:hover {
+            border-color: rgba(246, 168, 33, 0.25);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+            transform: translateY(-3px);
+        }
+        .faq-question {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 24px 28px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .faq-question .faq-icon {
+            font-size: 20px;
+            color: var(--primary);
+            width: 28px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .faq-question-text {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--primary);
+            flex: 1;
+        }
+        .faq-toggle {
+            color: var(--text-muted);
+            font-size: 18px;
+            transition: transform 0.3s;
+        }
+        .faq-card.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+        .faq-answer {
+            padding: 0 28px 10px 74px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, padding 0.3s;
+        }
+        .faq-card.active .faq-answer {
+            padding-bottom: 24px;
+            max-height: 600px;
+        }
+        .faq-answer p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #C2CBD9;
+            margin-bottom: 4px;
+            padding: 3px 0;
+        }
+        .faq-answer p i {
+            color: var(--primary);
+            margin-right: 6px;
+            font-size: 12px;
+        }
+        /* ========== 评论留言模块 ========== */
+        .comment-section {
+            padding: 100px 24px;
+            background: linear-gradient(180deg, var(--bg) 0%, rgba(30, 34, 56, 0.4) 100%);
+            position: relative;
+            z-index: 1;
+        }
+        .comment-container {
+            max-width: 1200px;
+            margin: 50px auto 0;
+            display: flex;
+            gap: 35px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-card);
+            padding: 34px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+        }
+        .comment-form-wrap {
+            flex: 0 0 320px;
+            background: rgba(255, 255, 255, 0.045);
+            border-radius: var(--radius-card);
+            padding: 28px;
+            height: fit-content;
+        }
+        .comment-form-wrap input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 30px;
+            padding: 14px 20px;
+            font-size: 14px;
+            color: var(--text);
+            outline: none;
+            transition: var(--transition);
+            margin-bottom: 16px;
+        }
+        .comment-form-wrap input::placeholder {
+            color: var(--text-muted);
+        }
+        .comment-form-wrap input:focus {
+            border-color: rgba(246, 168, 33, 0.4);
+            background: rgba(255, 255, 255, 0.09);
+        }
+        .comment-form-wrap textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 16px 20px;
+            font-size: 14px;
+            color: var(--text);
+            outline: none;
+            resize: vertical;
+            min-height: 110px;
+            line-height: 1.7;
+            transition: var(--transition);
+        }
+        .comment-form-wrap textarea::placeholder {
+            color: var(--text-muted);
+        }
+        .comment-form-wrap textarea:focus {
+            border-color: rgba(246, 168, 33, 0.4);
+        }
+        .btn-submit {
+            background: linear-gradient(135deg, var(--primary), #FFD32A);
+            color: #232323;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 18px;
+            transition: var(--transition);
+            box-shadow: 0 6px 20px rgba(246, 168, 33, 0.35);
+        }
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(246, 168, 33, 0.5);
+        }
+        .comment-list-wrap {
+            flex: 1;
+            max-height: 640px;
+            overflow-y: auto;
+            padding-right: 6px;
+        }
+        .comment-list-wrap::-webkit-scrollbar {
+            width: 6px;
+        }
+        .comment-list-wrap::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 6px;
+        }
+        .comment-list-wrap::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .comment-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 16px;
+            padding: 18px 20px;
+            margin-bottom: 16px;
+            transition: var(--transition);
+        }
+        .comment-card:hover {
+            border-color: rgba(246, 168, 33, 0.2);
+            background: rgba(255, 255, 255, 0.055);
+        }
+        .comment-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 10px;
+        }
+        .comment-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: #fff;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .comment-user {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+            flex: 1;
+        }
+        .comment-time {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        .comment-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.07);
+            border-radius: 20px;
+            padding: 2px 12px;
+            margin-bottom: 10px;
+        }
+        .comment-content {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #C9D2E0;
+            margin-bottom: 10px;
+        }
+        .comment-footer {
+            display: flex;
+            gap: 20px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        .comment-footer span i {
+            margin-right: 4px;
+            color: var(--primary);
+        }
+        .load-more-hint {
+            text-align: center;
+            padding: 16px 0 4px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+        .load-more-hint i {
+            animation: bounceDown 1.5s infinite;
+        }
+        @keyframes bounceDown {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(6px);
+            }
+        }
+        /* ========== 页脚 ========== */
+        .footer {
+            padding: 60px 24px 30px;
+            background: rgba(12, 15, 26, 0.9);
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        .footer-brand {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            background: linear-gradient(135deg, var(--primary), #FFD32A);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+        }
+        .footer-copyright {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 2;
+        }
+        /* ========== 响应式适配 ========== */
+        @media (max-width: 992px) {
+            .hero {
+                flex-direction: column;
+                height: auto;
+                text-align: center;
+                padding: 100px 20px 40px;
+            }
+            .hero-left {
+                max-width: 100%;
+            }
+            .hero-desc {
+                margin: 0 auto 28px;
+            }
+            .hero-right {
+                margin-top: 50px;
+                width: 100%;
+                max-width: 500px;
+                margin-bottom: 40px;
+            }
+            .display-window {
+                transform: none;
+            }
+            .advantage-grid,
+            .video-grid,
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .comment-container {
+                flex-direction: column;
+            }
+            .comment-form-wrap {
+                flex: 1;
+                width: 100%;
+            }
+            .nav-menu {
+                position: fixed;
+                top: 68px;
+                right: -100%;
+                flex-direction: column;
+                background: rgba(21, 26, 46, 0.98);
+                width: 220px;
+                padding: 30px;
+                gap: 22px;
+                transition: right 0.4s;
+                border-radius: 0 0 0 16px;
+                backdrop-filter: blur(20px);
+                height: auto;
+            }
+            .nav-menu.open {
+                right: 0;
+            }
+            .nav-toggle {
+                display: block;
+            }
+        }
+        @media (max-width: 600px) {
+            .hero-title {
+                font-size: 30px;
+            }
+            .advantage-grid,
+            .video-grid,
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .section-header h2 {
+                font-size: 28px;
+            }
+            .faq-answer {
+                padding: 0 20px 10px 20px;
+            }
+            .comment-container {
+                padding: 18px;
+            }
+            .comment-form-wrap {
+                padding: 20px;
+            }
+            .display-window {
+                padding: 10px;
+            }
+            .display-body {
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+            .ring-dashboard {
+                width: 90px;
+                height: 90px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 粒子背景Canvas -->
+    <canvas id="particle-bg"></canvas>
+    <!-- ========== 固定导航栏 ========== -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <svg width="42" height="42" viewBox="0 0 42 42" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="1" y="1" width="40" height="40" rx="10" fill="none" stroke="#F6A821" stroke-width="2.5"/>
+                    <path d="M10 22C10 15 16 10 22 9C28 8 31 11 32 15C26 16 20 19 17 23C15.5 25.5 13 26 11 25C10.5 24.5 10 23 10 22Z" fill="#F6A821"/>
+                </svg>
+                <span class="logo-text">七濑留衣</span>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#hero">首页</a></li>
+                <li><a href="#section-advantage">核心优势</a></li>
+                <li><a href="#section-video">精选视频</a></li>
+                <li><a href="#section-news">相关资讯</a></li>
+                <li><a href="#section-faq">常见问题</a></li>
+                <li><a href="#section-comment">留言</a></li>
+            </ul>
+            <button class="nav-toggle" id="nav-toggle" aria-label="菜单"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+    <!-- ========== 首屏Banner ========== -->
+    <section class="hero" id="hero">
+        <div class="hero-left">
+            <div class="hero-tag"><i class="fas fa-arrow-right"></i> 欢迎来到七濑留衣</div>
+            <h1 class="hero-title">探索<span>七濑留衣</span>的奇妙世界</h1>
+            <p class="hero-desc">这里汇集全球最有趣的香蕉主题漫画作品，从搞笑日常到热血冒险，每一天都有新的精彩为你呈现。</p>
+            <div class="hero-capsules">
+                <span class="hero-capsule">🍌 每日更新</span>
+                <span class="hero-capsule">📖 超全作品库</span>
+                <span class="hero-capsule">✨ 高清阅读</span>
+                <span class="hero-capsule">🎯 智能推荐</span>
+            </div>
+            <div class="hero-buttons">
+                <a href="#section-video" class="btn-primary"><i class="fas fa-play"></i> 立即观看</a>
+                <a href="#section-advantage" class="btn-secondary"><i class="fas fa-compass"></i> 探索更多</a>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div class="display-window">
+                <div class="display-topbar">
+                    <span class="dot dot-red"></span>
+                    <span class="dot dot-yellow"></span>
+                    <span class="dot dot-green"></span>
+                </div>
+                <div class="display-body">
+                    <div class="display-left">
+                        <div class="product-icon">🍌</div>
+                        <div class="product-name">香蕉文化</div>
+                    </div>
+                    <div class="display-center">
+                        <svg class="ring-dashboard" viewBox="0 0 120 120">
+                            <circle class="ring-bg" cx="60" cy="60" r="46"></circle>
+                            <circle class="ring-progress" cx="60" cy="60" r="46" stroke-dasharray="289" stroke-dashoffset="80"></circle>
+                        </svg>
+                        <span class="ring-label">阅读进度</span>
+                    </div>
+                    <div class="display-right">
+                        <div class="data-item"><span>浏览量</span><b>1.2M</b></div>
+                        <div class="data-item"><span>收藏数</span><b>86K</b></div>
+                        <div class="data-item"><span>更新频率</span><b>周更</b></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ========== 核心优势模块 ========== -->
+    <section class="advantage-section" id="section-advantage">
+        <div class="section-header">
+            <h2>为什么选择我们</h2>
+            <p>用心打造每一部漫画的阅读体验</p>
+        </div>
+        <div class="advantage-grid">
+            <div class="advantage-card">
+                <div class="advantage-icon"><i class="fas fa-cubes"></i></div>
+                <h3>海量资源库</h3>
+                <p>收录数千部香蕉主题漫画，从经典到新锐，从短篇到长篇，满足不同读者口味。</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon"><i class="fas fa-highlighter"></i></div>
+                <h3>高清画质</h3>
+                <p>支持超清原画阅读，细节尽收眼底，带来沉浸式视觉体验。</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon"><i class="fas fa-sync-alt"></i></div>
+                <h3>每日更新</h3>
+                <p>热门作品实时同步，新作首发抢先看，连载追更不再等待。</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon"><i class="fas fa-brain"></i></div>
+                <h3>智能推荐</h3>
+                <p>基于AI阅读习惯分析，为你精准匹配喜欢的内容。</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon"><i class="fas fa-mobile-alt"></i></div>
+                <h3>多端适配</h3>
+                <p>手机、平板、电脑无缝衔接，阅读进度云同步。</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>无广告打扰</h3>
+                <p>纯净阅读环境，让每一分钟都专注感受漫画魅力。</p>
+            </div>
+        </div>
+    </section>
+    <!-- ========== 精选视频模块 ========== -->
+    <section class="video-section" id="section-video">
+        <div class="section-header">
+            <h2>精选<span style="color:var(--primary);">视频</span>推荐</h2>
+            <p>热门七濑留衣动态影像合集</p>
+        </div>
+        <div class="video-grid">
+            <!-- 视频卡片 1 -->
+            <div class="video-card">
+                <div class="video-thumbnail" style="background:linear-gradient(135deg,#F6A821,#EE5A24);">
+                    <span class="cat-label"><i class="fas fa-star"></i> 冒险</span>
+                    <div class="play-btn"><i class="fas fa-play"></i></div>
+                    <span class="video-duration">08:24</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">香蕉物语 第1话-初遇</h3>
+                    <p class="video-desc">香蕉少年踏上寻找身世之谜的旅程，途中邂逅神秘同伴。</p>
+                    <div class="video-meta">
+                        <span><i class="fas fa-eye"></i> 12.4万</span>
+                        <span><i class="fas fa-thumbs-up"></i> 8.9千</span>
+                    </div>
+                    <div class="video-tags">
+                        <span class="tag-video">热门</span>
+                        <span class="tag">冒险</span>
+                    </div>
+                </div>
+            </div>
+            <!-- 视频卡片 2 -->
+            <div class="video-card">
+                <div class="video-thumbnail" style="background:linear-gradient(135deg,#FFD32A,#FF9F43);">
+                    <span class="cat-label"><i class="fas fa-users"></i> 日常</span>
+                    <div class="play-btn"><i class="fas fa-play"></i></div>
+                    <span class="video-duration">06:48</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">香蕉物语 第2话-伙伴</h3>
+                    <p class="video-desc">精灵伙伴加入队伍，香蕉少年不再孤身一人。</p>
+                    <div class="video-meta">
+                        <span><i class="fas fa-eye"></i> 8.2万</span>
+                        <span><i class="fas fa-thumbs-up"></i> 5.6千</span>
+                    </div>
+                    <div class="video-tags">
+                        <span class="tag-video">新作</span>
+                        <span class="tag">日常</span>
+                    </div>
+                </div>
+            </div>
+            <!-- 视频卡片 3 -->
+            <div class="video-card">
+                <div class="video-thumbnail" style="background:linear-gradient(135deg,#E1B12C,#F6A821);">
+                    <span class="cat-label"><i class="fas fa-crown"></i> 王国</span>
+                    <div class="play-btn"><i class="fas fa-play"></i></div>
+                    <span class="video-duration">10:15</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">香蕉王国 第1集</h3>
+                    <p class="video-desc">走进神奇的香蕉王国，认识各种可爱的原始种族。</p>
+                    <div class="video-meta">
+                        <span><i class="fas fa-eye"></i> 20.1万</span>
+                        <span><i class="fas fa-thumbs-up"></i> 15.0千</span>
+                    </div>
+                    <div class="video-tags">
+                        <span class="tag-video">人气</span>
+                        <span class="tag">奇幻</span>
+                    </div>
+                </div>
+            </div>
+            <!-- 视频卡片 4 -->
+            <div class="video-card">
+                <div class="video-thumbnail" style="background:linear-gradient(135deg,#FF9F43,#FFD32A);">
+                    <span class="cat-label"><i class="fas fa-smile"></i> 搞笑</span>
+                    <div class="play-btn"><i class="fas fa-play"></i></div>
+                    <span class="video-duration">04:32</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">香蕉人生 日常篇</h3>
+                    <p class="video-desc">香蕉角色们的搞笑日常，轻松又治愈的小故事。</p>
+                    <div class="video-meta">
+                        <span><i class="fas fa-eye"></i> 5.8万</span>
+                        <span><i class="fas fa-thumbs-up"></i> 4.2千</span>
+                    </div>
+                    <div class="video-tags">
+                        <span class="tag-video">治愈</span>
+                        <span class="tag">搞笑</span>
+                    </div>
+                </div>
+            </div>
+            <!-- 视频卡片 5 -->
+            <div class="video-card">
+                <div class="video-thumbnail" style="background:linear-gradient(135deg,#F6A821,#218c74);">
+                    <span class="cat-label"><i class="fas fa-graduation-cap"></i> 校园</span>
+                    <div class="play-btn"><i class="fas fa-play"></i></div>
+                    <span class="video-duration">12:05</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">香蕉学院 新番</h3>
+                    <p class="video-desc">香蕉学院开学啦！青春热血的校园成长故事。</p>
+                    <div class="video-meta">
+                        <span><i class="fas fa-eye"></i> 15.3万</span>
+                        <span><i class="fas fa-thumbs-up"></i> 11.0千</span>
+                    </div>
+                    <div class="video-tags">
+                        <span class="tag-video">新番</span>
+                        <span class="tag">校园</span>
+                    </div>
+                </div>
+            </div>
+            <!-- 视频卡片 6 -->
+            <div class="video-card">
+                <div class="video-thumbnail" style="background:linear-gradient(135deg,#EE5A24,#F6A821);">
+                    <span class="cat-label"><i class="fas fa-film"></i> 剧场版</span>
+                    <div class="play-btn"><i class="fas fa-play"></i></div>
+                    <span class="video-duration">01:36</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">香蕉大冒险 剧场版预告</h3>
+                    <p class="video-desc">剧场版动画即将上线，全新冒险篇章开启！</p>
+                    <div class="video-meta">
+                        <span><i class="fas fa-eye"></i> 30.2万</span>
+                        <span><i class="fas fa-thumbs-up"></i> 25.0千</span>
+                    </div>
+                    <div class="video-tags">
+                        <span class="tag-video">剧场版</span>
+                        <span class="tag">预告</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ========== 相关资讯模块 ========== -->
+    <section class="news-section" id="section-news">
+        <div class="section-header">
+            <h2>相关资讯</h2>
+            <p>了解七濑留衣最新动态与行业前沿</p>
+            <div class="section-divider"></div>
+        </div>
+        <div class="news-grid">
+            <article class="news-card">
+                <span class="news-date">2026-02-10</span>
+                <h3 class="news-title">七濑留衣2026年新作企划正式公布</h3>
+                <p class="news-summary">官方宣布全新长篇漫画项目启动，更多精彩内容即将与读者见面。</p>
+                <a href="#" class="news-link">查看详情 →</a>
+            </article>
+            <article class="news-card">
+                <span class="news-date">2026-02-05</span>
+                <h3 class="news-title">创作者专访：从香蕉果园到漫画世界</h3>
+                <p class="news-summary">主笔老师分享了创作灵感的源泉与日常作画的花絮。</p>
+                <a href="#" class="news-link">查看详情 →</a>
+            </article>
+            <article class="news-card">
+                <span class="news-date">2026-01-28</span>
+                <h3 class="news-title">香蕉漫画周边产品众筹正式开启</h3>
+                <p class="news-summary">官方周边、实体画集、限定手办同步上线，粉丝热情高涨。</p>
+                <a href="#" class="news-link">查看详情 →</a>
+            </article>
+            <article class="news-card">
+                <span class="news-date">2026-01-20</span>
+                <h3 class="news-title">读者见面会2026年首站完美落幕</h3>
+                <p class="news-summary">主创团队与读者面对面交流，分享了许多创作背后的故事。</p>
+                <a href="#" class="news-link">查看详情 →</a>
+            </article>
+            <article class="news-card">
+                <span class="news-date">2026-01-15</span>
+                <h3 class="news-title">七濑留衣动画化企划正式启动</h3>
+                <p class="news-summary">知名制作公司官宣，全新动画项目正在紧锣密鼓地筹备中。</p>
+                <a href="#" class="news-link">查看详情 →</a>
+            </article>
+            <article class="news-card">
+                <span class="news-date">2026-01-10</span>
+                <h3 class="news-title">新年特别篇火热上线，暖心开篇</h3>
+                <p class="news-summary">新春特辑带来全新剧情，温暖陪伴每一位读者过大年。</p>
+                <a href="#" class="news-link">查看详情 →</a>
+            </article>
+        </div>
+    </section>
+    <!-- ========== 常见问题FAQ模块 ========== -->
+    <section class="faq-section" id="section-faq">
+        <div class="section-header">
+            <h2>常见问题</h2>
+            <p>关于七濑留衣的六个热门答疑</p>
+        </div>
+        <div class="faq-list">
+            <!-- FAQ 1 -->
+            <div class="faq-card active">
+                <div class="faq-question">
+                    <i class="fas fa-lightbulb faq-icon"></i>
+                    <span class="faq-question-text">《七濑留衣》的创作灵感来源是什么？</span>
+                    <i class="fas fa-chevron-down faq-toggle"></i>
+                </div>
+                <div class="faq-answer">
+                    <p><i class="fas fa-circle"></i>灵感源自创作者童年对热带水果的丰富想象，香蕉被视为最具表现力的叙事载体。</p>
+                    <p><i class="fas fa-circle"></i>融合了东南亚热带雨林生态与都市生活场景的反差感，构建出独特世界观。</p>
+                    <p><i class="fas fa-circle"></i>借鉴了经典漫画的分镜节奏，同时加入植物生长周期隐喻角色成长线。</p>
+                    <p><i class="fas fa-circle"></i>创作团队深入研究了香蕉种植文化，将种植过程转化为故事推进的暗线。</p>
+                    <p><i class="fas fa-circle"></i>参考了多部独立漫画的叙事手法，最终形成别具一格的“果皮叙事”风格。</p>
+                </div>
+            </div>
+            <!-- FAQ 2 -->
+            <div class="faq-card">
+                <div class="faq-question">
+                    <i class="fas fa-palette faq-icon"></i>
+                    <span class="faq-question-text">漫画中香蕉角色的设计理念有哪些独特之处？</span>
+                    <i class="fas fa-chevron-down faq-toggle"></i>
+                </div>
+                <div class="faq-answer">
+                    <p><i class="fas fa-circle"></i>角色外型以香蕉为基底，融合了人类肢体语言与细腻表情系统。</p>
+                    <p><i class="fas fa-circle"></i>通过香蕉成熟度（青/黄/褐）区分角色性格阶段与成长弧光。</p>
+                    <p><i class="fas fa-circle"></i>反派设计借鉴果皮纹理，巧妙突出“表里不一”的性格特质。</p>
+                    <p><i class="fas fa-circle"></i>配角群加入不同水果元素，共同构建完整的“果篮世界观”。</p>
+                    <p><i class="fas fa-circle"></i>角色服装融入东南亚传统服饰纹样，增强虚构世界的文化厚度。</p>
+                </div>
+            </div>
+            <!-- FAQ 3 -->
+            <div class="faq-card">
+                <div class="faq-question">
+                    <i class="fas fa-search faq-icon"></i>
+                    <span class="faq-question-text">作品中有哪些值得注意的隐藏彩蛋？</span>
+                    <i class="fas fa-chevron-down faq-toggle"></i>
+                </div>
+                <div class="faq-answer">
+                    <p><i class="fas fa-circle"></i>每话背景的某个角落里都藏着创作者早期的草图角色。</p>
+                    <p><i class="fas fa-circle"></i>多次出现与主线若即若离的“流浪香蕉”，贯穿全作。</p>
+                    <p><i class="fas fa-circle"></i>特定页面的背景涂鸦会提前暗示下一话的关键剧情。</p>
+                    <p><i class="fas fa-circle"></i>角色对话中暗藏了现实漫画制作的流程梗与工作室密语。</p>
+                    <p><i class="fas fa-circle"></i>部分场景取材自世界著名地标并做了抽象化处理。</p>
+                </div>
+            </div>
+            <!-- FAQ 4 -->
+            <div class="faq-card">
+                <div class="faq-question">
+                    <i class="fas fa-clock faq-icon"></i>
+                    <span class="faq-question-text">漫画的更新频率和故事节奏如何安排？</span>
+                    <i class="fas fa-chevron-down faq-toggle"></i>
+                </div>
+                <div class="faq-answer">
+                    <p><i class="fas fa-circle"></i>每周双更，每次约20页，在保证质量的同时维持内容密度。</p>
+                    <p><i class="fas fa-circle"></i>剧情采用“快慢交替”节奏，紧张章节后穿插日常短篇缓冲。</p>
+                    <p><i class="fas fa-circle"></i>每季度推出特别篇补全角色背景故事，丰富人物层次。</p>
+                    <p><i class="fas fa-circle"></i>长篇主线与独立短篇并行，降低新读者追更门槛。</p>
+                    <p><i class="fas fa-circle"></i>故事进度提前两年规划完成，避免连载后期出现质量波动。</p>
+                </div>
+            </div>
+            <!-- FAQ 5 -->
+            <div class="faq-card">
+                <div class="faq-question">
+                    <i class="fas fa-mug-hot faq-icon"></i>
+                    <span class="faq-question-text">主创团队在制作幕后有哪些有趣的故事？</span>
+                    <i class="fas fa-chevron-down faq-toggle"></i>
+                </div>
+                <div class="faq-answer">
+                    <p><i class="fas fa-circle"></i>主笔在热带雨林采风时被猴子抢走了速写本，找回后多了很多灵感。</p>
+                    <p><i class="fas fa-circle"></i>工作室曾因台风断电，手稿被水泡后紧急抢救修复。</p>
+                    <p><i class="fas fa-circle"></i>动画化企划初期预算不足，团队自筹资金制作了试播样片。</p>
+                    <p><i class="fas fa-circle"></i>配音演员在录音棚即兴发挥的台词被导演保留进了正片。</p>
+                    <p><i class="fas fa-circle"></i>团队每周五的“水果试吃会”直接催生了许多原创角色。</p>
+                </div>
+            </div>
+            <!-- FAQ 6 -->
+            <div class="faq-card">
+                <div class="faq-question">
+                    <i class="fas fa-medal faq-icon"></i>
+                    <span class="faq-question-text">七濑留衣与同类作品相比独特之处在哪里？</span>
+                    <i class="fas fa-chevron-down faq-toggle"></i>
+                </div>
+                <div class="faq-answer">
+                    <p><i class="fas fa-circle"></i>首次将植物学知识体系系统融入角色能力设定与剧情推演。</p>
+                    <p><i class="fas fa-circle"></i>采用“成长型画笔”技术，角色随着剧情推进逐渐改变画风细节。</p>
+                    <p><i class="fas fa-circle"></i>叙事上兼顾全年龄段，不刻意低龄化也不陷入成人化。</p>
+                    <p><i class="fas fa-circle"></i>与农业科研机构合作，确保作品中科学设定的真实严谨。</p>
+                    <p><i class="fas fa-circle"></i>读者投票可以影响支线剧情走向，参与感与互动感极强。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ========== 评论留言模块 ========== -->
+    <section class="comment-section" id="section-comment">
+        <div class="section-header">
+            <h2>读者留言</h2>
+            <p>听听大家的声音，留下你的足迹</p>
+            <div class="section-divider"></div>
+        </div>
+        <div class="container">
+            <div class="comment-container">
+                <!-- 左侧表单 -->
+                <div class="comment-form-wrap">
+                    <input type="text" placeholder="你的昵称" maxlength="12">
+                    <textarea placeholder="写下你对本站剧集、功能的看法与建议..."></textarea>
+                    <button class="btn-submit"><i class="fas fa-arrow-up"></i> 发布留言</button>
+                </div>
+                <!-- 右侧评论列表 -->
+                <div class="comment-list-wrap" id="comment-list">
+                    <!-- JS动态渲染50条评论 -->
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ========== 页脚版权 ========== -->
+    <footer class="footer">
+        <div class="footer-brand">🍌 七濑留衣</div>
+        <div class="footer-copyright">
+            <p>© 2026 七濑留衣 Bananart.com 版权所有</p>
+            <p>本站资源均来源于网络公开渠道，仅供个人学习交流使用，请于下载后24小时内删除。</p>
+        </div>
+    </footer>
+    <!-- ========== 结构化数据SEO ========== -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@graph": [{
+                "@type": "FAQPage",
+                "mainEntity": [{
+                    "@type": "Question",
+                    "name": "《七濑留衣》的创作灵感来源是什么？",
+                    "acceptedAnswer": { "@type": "Answer", "text": "灵感源自创作者童年对热带水果的想象，融合东南亚生态与都市生活，借鉴经典漫画分镜，深入研究香蕉种植文化，参考多部独立漫画叙事手法。" }
+                }, {
+                    "@type": "Question",
+                    "name": "漫画中香蕉角色的设计理念有哪些独特之处？",
+                    "acceptedAnswer": { "@type": "Answer", "text": "角色以香蕉为基底融合人类肢体语言，通过成熟度区分性格，反派借鉴果皮纹理，配角加入水果元素构建完整世界观，服装融入东南亚传统纹样。" }
+                }, {
+                    "@type": "Question",
+                    "name": "作品中有哪些值得注意的隐藏彩蛋？",
+                    "acceptedAnswer": { "@type": "Answer", "text": "每话隐藏创作者早期草图，流浪香蕉贯穿全作，背景涂鸦预告剧情，对话暗藏制作流程梗，场景取材真实地标。" }
+                }, {
+                    "@type": "Question",
+                    "name": "漫画的更新频率和故事节奏如何安排？",
+                    "acceptedAnswer": { "@type": "Answer", "text": "每周双更每次20页，紧张与日常节奏交替，季度性特别篇补全背景，长篇与短篇并行，故事进度提前两年规划。" }
+                }, {
+                    "@type": "Question",
+                    "name": "主创团队在制作幕后有哪些有趣的故事？",
+                    "acceptedAnswer": { "@type": "Answer", "text": "主笔雨林采风被猴子抢速写本，台风断电影手稿遭水泡后修复，动画化初期自筹资金，配音演员即兴台词被保留，水果试吃会催生角色。" }
+                }, {
+                    "@type": "Question",
+                    "name": "七濑留衣与同类作品相比独特之处在哪里？",
+                    "acceptedAnswer": { "@type": "Answer", "text": "植物学知识系统融入能力设定，成长型画笔技术改变画风，兼顾全年龄段，与农业科研机构合作，读者投票影响支线走向。" }
+                }]
+            }, {
+                "@type": "ItemList",
+                "itemListElement": [{
+                    "@type": "VideoObject",
+                    "position": 1,
+                    "name": "香蕉物语 第1话-初遇",
+                    "description": "香蕉少年踏上寻找身世之谜的旅程。",
+                    "thumbnailUrl": "https://example.com/thumb1.jpg",
+                    "uploadDate": "2026-02-01",
+                    "duration": "PT8M24S"
+                }, {
+                    "@type": "VideoObject",
+                    "position": 2,
+                    "name": "香蕉物语 第2话-伙伴",
+                    "description": "精灵伙伴加入，香蕉少年不再孤单。",
+                    "thumbnailUrl": "https://example.com/thumb2.jpg",
+                    "uploadDate": "2026-02-03",
+                    "duration": "PT6M48S"
+                }, {
+                    "@type": "VideoObject",
+                    "position": 3,
+                    "name": "香蕉王国 第1集",
+                    "description": "走进神奇的香蕉王国。",
+                    "thumbnailUrl": "https://example.com/thumb3.jpg",
+                    "uploadDate": "2026-02-05",
+                    "duration": "PT10M15S"
+                }, {
+                    "@type": "VideoObject",
+                    "position": 4,
+                    "name": "香蕉人生 日常篇",
+                    "description": "香蕉角色们的搞笑日常。",
+                    "thumbnailUrl": "https://example.com/thumb4.jpg",
+                    "uploadDate": "2026-02-06",
+                    "duration": "PT4M32S"
+                }, {
+                    "@type": "VideoObject",
+                    "position": 5,
+                    "name": "香蕉学院 新番",
+                    "description": "香蕉学院开学啦！青春校园故事。",
+                    "thumbnailUrl": "https://example.com/thumb5.jpg",
+                    "uploadDate": "2026-02-08",
+                    "duration": "PT12M5S"
+                }, {
+                    "@type": "VideoObject",
+                    "position": 6,
+                    "name": "香蕉大冒险 剧场版预告",
+                    "description": "剧场版动画全新预告。",
+                    "thumbnailUrl": "https://example.com/thumb6.jpg",
+                    "uploadDate": "2026-02-10",
+                    "duration": "PT1M36S"
+                }]
+            }, {
+                "@type": "ItemList",
+                "itemListElement": [ {
+                    "@type": "Article",
+                    "position": 1,
+                    "headline": "七濑留衣2026年新作企划正式公布",
+                    "datePublished": "2026-02-10",
+                    "description": "官方宣布全新长篇漫画项目启动。"
+                }, {
+                    "@type": "Article",
+                    "position": 2,
+                    "headline": "创作者专访：从香蕉果园到漫画世界",
+                    "datePublished": "2026-02-05",
+                    "description": "主笔分享创作灵感与作画花絮。"
+                }, {
+                    "@type": "Article",
+                    "position": 3,
+                    "headline": "香蕉漫画周边产品众筹正式开启",
+                    "datePublished": "2026-01-28",
+                    "description": "官方周边、画集、手办同步上线。"
+                }, {
+                    "@type": "Article",
+                    "position": 4,
+                    "headline": "读者见面会2026年首站完美落幕",
+                    "datePublished": "2026-01-20",
+                    "description": "主创团队与读者面对面交流。"
+                }, {
+                    "@type": "Article",
+                    "position": 5,
+                    "headline": "七濑留衣动画化企划正式启动",
+                    "datePublished": "2026-01-15",
+                    "description": "知名制作公司官宣动画项目筹备中。"
+                }, {
+                    "@type": "Article",
+                    "position": 6,
+                    "headline": "新年特别篇火热上线",
+                    "datePublished": "2026-01-10",
+                    "description": "新春特辑温暖上线。"
+                }]
+            }]
+        }
+    </script>
+    <!-- ========== 自定义JavaScript ========== -->
+    <script>
+        // ========== 导航栏移动端交互 ==========
+        const toggleBtn = document.getElementById('nav-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', () => {
+                navMenu.classList.toggle('open');
+            });
+        }
+        // 点击菜单项后自动收起
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => navMenu.classList.remove('open'));
+        });
+        // ========== 粒子背景效果 ==========
+        function initParticles() {
+            const canvas = document.getElementById('particle-bg');
+            if (!canvas) return;
+            const mobile = window.innerWidth < 768;
+            canvas.style.display = mobile ? 'none' : 'block';
+            if (mobile) return;
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+            const particles = [];
+            const count = Math.min(28, Math.floor(width / 50));
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: Math.random() * 2.5 + 0.8,
+                    vx: (Math.random() - 0.5) * 0.4,
+                    vy: (Math.random() - 0.5) * 0.4,
+                    alpha: Math.random() * 0.5 + 0.2
+                });
+            }
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0) p.x = width;
+                    if (p.x > width) p.x = 0;
+                    if (p.y < 0) p.y = height;
+                    if (p.y > height) p.y = 0;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(246,168,33,${p.alpha})`;
+                    ctx.fill();
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+                canvas.style.display = window.innerWidth < 768 ? 'none' : 'block';
+            });
+        }
+        // ========== FAQ手风琴交互 ==========
+        function initFaq() {
+            const cards = document.querySelectorAll('.faq-card');
+            cards.forEach(card => {
+                const question = card.querySelector('.faq-question');
+                question.addEventListener('click', () => {
+                    const isActive = card.classList.contains('active');
+                    // 收起所有
+                    cards.forEach(c => c.classList.remove('active'));
+                    // 如果之前不是active，则展开当前
+                    if (!isActive) {
+                        card.classList.add('active');
+                    }
+                });
+            });
+        }
+        // ========== 评论数据生成 ==========
+        function initComments() {
+            const list = document.getElementById('comment-list');
+            if (!list) return;
+            const rawData = [
+                { name: '香蕉控阿豪', tag: '热议', content: '从第1话开始追的，香蕉物语真的越来越好看了！推荐给所有朋友了！' },
+                { name: '追漫小王子', tag: '热门', content: '画风超级治愈，每次更新都是快乐源泉，心情瞬间变好。' },
+                { name: '爱吃香蕉的猫', tag: '观点', content: '剧情开始进入高潮了，主角的身世之谜终于要揭开了！' },
+                { name: '南城旧梦', tag: '理性', content: '给制作团队点赞，分镜和细节做得太棒了，看得出用心。' },
+                { name: '漫游者Lucas', tag: '讨论', content: '看了开头就停不下来，一口气看到最新话，根本舍不得睡。' },
+                { name: '果篮监督员', tag: '好评', content: '香蕉王国的设定也太有趣了，好想住在那个奇妙的地方！' },
+                { name: '小蕉微微甜', tag: '热门', content: '第一次看到把香蕉画得这么有灵魂的漫画，叹为观止。' },
+                { name: '深夜追更人', tag: '催更', content: '希望每周能更新两次以上，根本不够看啊！快更新！' },
+                { name: '罗盘的罗', tag: '讨论', content: '角色的成长轨迹很真实，不是那种一夜变强的爽文。' },
+                { name: '旧时光机', tag: '精彩', content: '最新的日常篇把我笑死了，香蕉人也太可爱了吧！' },
+                { name: '山竹很安静', tag: '热议', content: '什么时候出单行本？一定会买的，收藏价值拉满！' },
+                { name: '板栗没睡醒', tag: '理性', content: '漫画里的植物学知识是真的，我查过资料了，细节满分！' },
+                { name: '米米的世界', tag: '观点', content: '朋友推荐来看的，没想到这么优秀，成功入坑！' },
+                { name: '柚子味的猫', tag: '热门', content: '香蕉学院篇的友情线太戳我了，看哭了真的。' },
+                { name: '橘子气泡水', tag: '催更', content: '追更的痛苦和快乐同时存在，心情复杂，快点更新吧！' },
+                { name: '路灯也困了', tag: '好评', content: '这部漫画的配色实在太舒服了，看着眼睛不累，审美在线。' },
+                { name: '长岛有冰茶', tag: '讨论', content: '从配角的视角看主线故事，能发现很多隐藏细节，太惊喜了。' },
+                { name: '鲨鱼辣椒酱', tag: '热议', content: '希望主角不要老是一个人扛事，团队才是王道啊！' },
+                { name: '干饭魂不灭', tag: '观点', content: '突然发现每个角色背后都有故事，连路人都有人设，用心至深。' },
+                { name: '薄荷绿少年', tag: '好评', content: '七濑留衣的质量一直很稳定，这点很不容易，值得瑞思拜。' },
+                { name: '青梅不竹马', tag: '精彩', content: '剧场版预告看湿了眼睛，期待值直接拉满，燃起来了！' },
+                { name: '九点半的灯', tag: '讨论', content: '漫画改编成动画的话，我一定第一时间看！坐等官宣！' },
+                { name: '茉莉有点甜', tag: '热门', content: '动画化企划是真的吗？太好了吧，终于等到这一天！' },
+                { name: '北岛与南墙', tag: '理性', content: '剧情越来越有深度了，已经不是简单的搞笑漫画了，惊喜。' },
+                { name: '一颗番薯精', tag: '好评', content: '每话的封面图都很惊艳，适合当壁纸，画质超高清！' },
+                { name: '今天也在等更', tag: '催更', content: '我是在地铁上看完最新话的，完全坐过站了，哈哈。' },
+                { name: '盐焗小星球', tag: '热议', content: '这部漫画让我重新爱上了纸质漫画，下单了前半部的单行本。' },
+                { name: '千层雪糕', tag: '精彩', content: '战斗场景的分镜太有冲击力了，看得出花了很多功夫打磨。' },
+                { name: '不动明王丸', tag: '观点', content: '作者的想象力太丰富了吧，怎么想到这种设定的，服气！' },
+                { name: '柠檬味流星', tag: '热门', content: '希望周边众筹能快点发货，等不及了！钱包已经准备好了！' },
+                { name: '荔枝很枝枝', tag: '讨论', content: '香蕉学院篇的校园祭故事太精彩了，青春的气息扑面而来。' },
+                { name: '没有名字的君', tag: '热议', content: '有没有人和我一样期待反派角色的洗白展开？感觉会有故事。' },
+                { name: '一只熊二二', tag: '观点', content: '每话结尾都留悬念，这操作太折磨人了，但就是忍不住看。' },
+                { name: '年糕团子QAQ', tag: '好评', content: '有一说一，这是近几年最好的国产漫画之一，毫不夸张。' },
+                { name: '深夜读书人', tag: '讨论', content: '仔细看了一遍每话的边角涂鸦，真的有彩蛋！太强了！' },
+                { name: '木木夕不是梦', tag: '热门', content: '主创团队的直播我每期都看，太有意思了，经常爆料。' },
+                { name: '棉花糖星球', tag: '观点', content: '这部作品让我联想到小时候看过的经典动画，很有情怀感。' },
+                { name: '海盐芝士堡', tag: '讨论', content: '推荐给朋友后被朋友反安利了更多好看的，哈哈，双赢！' },
+                { name: '温酒的少年', tag: '热议', content: '希望可以有繁体中文版本，方便港澳台读者一起追！' },
+                { name: '小笼包探长', tag: '好评', content: '从读者到作者的成长故事，这部漫画真的很励志，激励我了。' },
+                { name: '不营业的猫', tag: '理性', content: '最近几话的节奏明显变紧凑了，观感很好，继续保持！' },
+                { name: '一颗海草精', tag: '精彩', content: '角色之间的互动很有化学反应，嗑到了，求更多同框！' },
+                { name: '布丁狗与汪', tag: '讨论', content: '有没有一起拼单买周边的？求组织！一起买快递费还省。' },
+                { name: '大橘为重呀', tag: '热门', content: '看完又去下单了香蕉冰淇淋，太馋了，这个衍生力绝了。' },
+                { name: '七分甜汽水', tag: '好评', content: '手机上追完电脑上继续，云同步功能很好用，体验很棒。' },
+                { name: '半糖去冰奶', tag: '观点', content: '要是有英文版就完美了，想推荐给外国朋友，让世界看到。' },
+                { name: '夜航星不落', tag: '热议', content: '同人图区的太太们画得也太好了，粮很多，每天蹲新作。' },
+                { name: '不吃香菜的猫', tag: '理性', content: '一直以为这是轻松搞笑漫，没想到深挖全是刀子，防不胜防。' },
+                { name: '章鱼小丸子酱', tag: '催更', content: '打工人每天晚上必追的快乐源泉，感谢制作组辛苦了！' },
+                { name: '春风皆过客', tag: '好评', content: '完结了一定要收一套实体书放在书架上，等那一天到来！' }
+            ];
+            const dayMs = 24 * 60 * 60 * 1000;
+            const now = Date.now();
+            const tags = ['热议', '理性', '热门', '观点', '精彩', '讨论', '催更', '好评'];
+            // 为每条评论生成随机时间（近30天），点赞数、回复数
+            const comments = rawData.map(item => {
+                const randomDays = Math.random() * 30;
+                const randomMs = Math.random() * dayMs;
+                const timestamp = now - (randomDays * dayMs + randomMs);
+                const d = new Date(timestamp);
+                const timeStr =
+                    `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+                return {
+                    name: item.name,
+                    tag: item.tag || tags[Math.floor(Math.random() * tags.length)],
+                    content: item.content,
+                    time: timeStr,
+                    timestamp: timestamp,
+                    likes: Math.floor(Math.random() * 1000),
+                    replies: Math.floor(Math.random() * 50)
+                };
+            });
+            // 按时间降序排序
+            comments.sort((a, b) => b.timestamp - a.timestamp);
+            // 渲染前29条 + 底部提示
+            let html = '';
+            comments.forEach((c, i) => {
+                const avatarChar = c.name.charAt(0);
+                html += `
+                    <div class="comment-card">
+                        <div class="comment-header">
+                            <div class="comment-avatar">${avatarChar}</div>
+                            <span class="comment-user">${c.name}</span>
+                            <span class="comment-time">${c.time}</span>
+                        </div>
+                        <span class="comment-tag"><i class="fas fa-tag"></i> ${c.tag}</span>
+                        <p class="comment-content">${c.content}</p>
+                        <div class="comment-footer">
+                            <span><i class="fas fa-comment"></i> 回复</span>
+                            <span><i class="fas fa-heart"></i> ${c.likes}</span>
+                            <span><i class="fas fa-comment-dots"></i> ${c.replies}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            html += `
+                <div class="load-more-hint">
+                    <i class="fas fa-arrow-down"></i> 向下滑动查看更多留言 <i class="fas fa-arrow-down"></i>
+                </div>
+            `;
+            list.innerHTML = html;
+        }
+        // ========== 页面初始化 ==========
+        document.addEventListener('DOMContentLoaded', () => {
+            // 随机背景：采用粒子效果（非移动端）
+            initParticles();
+            // FAQ交互
+            initFaq();
+            // 评论生成
+            initComments();
+        });
+    </script>
+</body>
+</html>
